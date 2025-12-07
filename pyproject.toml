@@ -1,10 +1,11 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61.0", "wheel", "setuptools_scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "hap-bridge-mqtt"
-version = "0.0.1"
+# version is ignored because setuptools_scm handles it
+dynamic = ["version"]
 description = "A lightweight HomeKit <-> MQTT bridge built on top of HAP-python"
 authors = [
   { name="Stéphane Oliveira Paredes", email="oliveirapst@gmail.com" },
