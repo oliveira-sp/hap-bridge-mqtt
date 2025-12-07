@@ -1,0 +1,24 @@
+# .gitlab-ci.yml
+
+stages:
+  - build
+
+variables:
+  PYTHON_IMAGE: "python:3.12"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+before_script:
+  - python --version
+  - pip install --upgrade pip setuptools wheel
+  - pip install -r requirements.txt
+
+build_package:
+  stage: build
+  image: $PYTHON_IMAGE
+  script:
+    - python -m build
+  artifacts:
+    paths:
+      - dist/*.tar.gz
+      - dist/*.whl
+    expire_in: 1 week
