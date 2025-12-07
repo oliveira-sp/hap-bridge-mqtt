@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hap-bridge-mqtt"
+version = "0.0.1"
+description = "A lightweight HomeKit <-> MQTT bridge built on top of HAP-python"
+authors = [
+  { name="Stéphane Oliveira Paredes", email="oliveirapst@gmail.com" },
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "hap-python>=4.0.0",
+    "paho-mqtt>=1.6.0",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+
+
